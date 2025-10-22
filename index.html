@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaitriya - Organic Pooja Items</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Styling & Variables --- */
+        
+         :root {
+            --primary-color: #D95525;
+            /* Saffron/Orange */
+            --secondary-color: #8C1B1B;
+            /* Deep Maroon */
+            --text-color: #4A2E2E;
+            /* Dark Brown */
+            --bg-color: #FFF8F0;
+            /* Creamy White */
+            --accent-color: #FFD700;
+            /* Gold */
+            --font-heading: 'Lora', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+        
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-heading);
+            color: var(--secondary-color);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        /* Traditional divider for headings */
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        /* --- Header & Navigation --- */
+        
+        .header {
+            background-color: rgba(255, 248, 240, 0.9);
+            padding: 1rem 5%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s ease;
+        }
+        
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 80px;
+            /* Adjust height as needed */
+            width: auto;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            -webkit-transition: all 0.3s ease-in-out;
+            transition: all 0.3s ease-in-out;
+            background-color: var(--text-color);
+        }
+        
+        .product-card,
+        .product-info {
+            display: flex;
+        }
+        
+        .product-card,
+        .product-info {
+            display: flex;
+        }
+        /* --- Hero Section --- */
+        
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            /* Hides the other slides */
+        }
+        
+        @keyframes ken-burns-fade {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(1.1);
+            }
+            5%,
+            20% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            25% {
+                opacity: 0;
+                transform: scale(1);
+            }
+        }
+        
+        .slider-wrapper {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+            opacity: 0;
+            animation: ken-burns-fade 20s infinite;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+        /* Assigning different background images to each slide */
+        
+        .slide:nth-child(1) {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("assets/images/1.png");
+        }
+        
+        .slide:nth-child(2) {
+            animation-delay: 5s;
+        }
+        
+        .slide:nth-child(3) {
+            animation-delay: 10s;
+        }
+        
+        .slide:nth-child(4) {
+            animation-delay: 15s;
+        }
+        
+        .slide:nth-child(2) {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("assets/images/2.png");
+        }
+        
+        .slide:nth-child(3) {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("assets/images/3.png");
+        }
+        
+        .slide:nth-child(4) {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("assets/images/4.png");
+        }
+        
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        /* Ensure all 'Add to Cart' buttons have a consistent size */
+        
+        #products .cta-button {
+            min-width: 140px;
+            text-align: center;
+        }
+        /* --- About Section --- */
+        
+        #about .container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-content {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        /* --- Products Section --- */
+        
+        #products {
+            background-color: #fff;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-auto-flow: column;
+            /* Lay out items in a column/row */
+            grid-auto-columns: calc((100% / 4) - 1.5rem);
+            /* Show 4 items on desktop, accounting for gap */
+            gap: 2rem;
+            overflow-x: auto;
+            /* Enable horizontal scrolling */
+            padding: 1rem 0 2rem 0;
+            scroll-snap-type: x mandatory;
+            /* Snap scrolling */
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+        
+        .product-grid::-webkit-scrollbar {
+            display: none;
+            /* Hide scrollbar for Chrome, Safari and Opera */
+        }
+        
+        .product-scroll-wrapper {
+            position: relative;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            scroll-snap-align: start;
+            /* Snap to the start of each card */
+            scroll-snap-stop: always;
+            flex-shrink: 0;
+            width: auto;
+            /* Let the grid define the width */
+        }
+        
+        .product-card {
+            background-color: var(--bg-color);
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            flex-direction: column;
+            /* Stack children vertically */
+            min-height: 400px;
+            /* Ensure a consistent minimum height for all cards */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card,
+        .product-info {
+            display: flex;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            flex-shrink: 0;
+            /* Prevent image from shrinking */
+        }
+        
+        .product-card h3 {
+            margin: 1rem 0 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .product-card p {
+            padding: 0 1rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-info {
+            padding: 1rem;
+            flex-direction: column;
+            flex-grow: 1;
+            /* Allows footer to stick to bottom */
+        }
+        
+        .product-info p {
+            flex-grow: 1;
+            /* Pushes price/button down */
+        }
+        
+        .product-purchase {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .scroll-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .scroll-btn.left {
+            left: -20px;
+        }
+        
+        .scroll-btn.right {
+            right: -20px;
+        }
+        /* --- Why Us Section --- */
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .feature-item {
+            position: relative;
+            /* Needed for pseudo-elements */
+            padding: 2rem;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            overflow: hidden;
+            /* Hides the sparkles outside the card */
+        }
+        
+        .feature-item h3 {
+            margin-bottom: 0.5rem;
+        }
+        /* --- Animation for hover effect --- */
+        
+        @keyframes flicker-glow {
+            40% {
+                box-shadow: 0 10px 35px rgba(217, 85, 37, 0.25);
+            }
+        }
+        
+        @keyframes cracker-spark {
+            0% {
+                transform: scale(1) translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5) translateY(-50px) translateX(40px);
+                opacity: 0;
+            }
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            animation: flicker-glow 1.5s ease-out infinite alternate;
+        }
+        
+        .feature-item::before,
+        .feature-item::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-color);
+            border-radius: 100%;
+            opacity: 0;
+            z-index: -1;
+        }
+        
+        .feature-item::before {
+            left: 15px;
+        }
+        
+        .feature-item::after {
+            right: 15px;
+            /* Make the second spark slightly different */
+            animation-delay: 0.2s;
+            animation-duration: 0.9s;
+        }
+        
+        .feature-item:hover::before,
+        .feature-item:hover::after {
+            animation: cracker-spark 0.8s ease-out infinite;
+        }
+        /* --- Footer --- */
+        
+        .footer {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            padding: 3rem 1rem;
+            display: flex;
+            /* To center the footer-container */
+            justify-content: center;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Centers flex items horizontally */
+            text-align: center;
+            /* Centers text within block-level children */
+            max-width: 800px;
+            width: 100%;
+            /* Ensure it takes full width up to max-width */
+        }
+        
+        .footer h2 {
+            font-size: 2.8rem;
+            /* Slightly larger heading */
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            /* Needed for text-shadow animation */
+            animation: footer-h2-glow 3s infinite alternate ease-in-out;
+            /* Subtle glow */
+        }
+        
+        @keyframes footer-h2-glow {
+            0% {
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+            }
+            100% {
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+        }
+        
+        .footer-description {
+            max-width: 700px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+        
+        .footer p {
+            /* Override general p for footer */
+            margin-bottom: 0;
+            /* Remove default margin for paragraphs in contact-details */
+        }
+        
+        .footer {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        .footer h2,
+        .footer h3 {
+            color: white;
+        }
+        
+        .footer h2::after {
+            background-color: var(--primary-color);
+        }
+        
+        .footer p {
+            max-width: 600px;
+            margin: 1rem auto;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            /* Stack email and phone vertically */
+            gap: 0.8rem;
+            /* Space between them */
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-details a {
+            color: var(--bg-color);
+            /* Inherit footer text color */
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+            /* For transform to work */
+        }
+        
+        .contact-details a:hover {
+            color: var(--primary-color);
+            /* Highlight on hover */
+            transform: scale(1.05);
+        }
+        
+        .footer .copyright {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        /* --- Responsive Design --- */
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                /* Adjust to be below the header */
+                gap: 0;
+                flex-direction: column;
+                background-color: var(--bg-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links li {
+                width: 100%;
+            }
+            .nav-links a {
+                display: block;
+                padding: 1.5rem 0;
+                /* Increase tap area */
+            }
+            .nav-links a:hover {
+                background-color: #f0e8dd;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .cta-button {
+                width: 100%;
+                /* Make buttons full-width on mobile for easier tapping */
+            }
+            /* Adjust product purchase section for full-width button */
+            #products .product-purchase {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+                margin-top: auto;
+                /* Pushes it to the bottom */
+            }
+            .product-grid {
+                /* On mobile, show 1.25 cards to hint at scrollability */
+                grid-auto-columns: 75%;
+                /* Add padding for breathing room at the start and end */
+                padding-left: 1rem;
+                padding-right: 1rem;
+                scroll-snap-type: x mandatory;
+            }
+            .scroll-btn {
+                /* Make buttons visible and adjust for mobile */
+                width: 40px;
+                height: 40px;
+                background-color: rgba(255, 255, 255, 0.9);
+            }
+            .scroll-btn.left {
+                left: 10px;
+            }
+            .scroll-btn.right {
+                right: 10px;
+            }
+            .product-card {
+                scroll-snap-align: center;
+                /* Center the card on snap */
+            }
+            #about .container {
+                flex-direction: column;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="#home" class="logo">
+            <img src="assets/images/logo.png" alt="Jaitriya Logo">
+        </a>
+        <nav>
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="slider-wrapper">
+                <!-- Slide 1 -->
+                <div class="slide">
+                    <div class="hero-content">
+                        <h1>Purity in Every Prayer</h1>
+                        <p>Embrace tradition with Jaitriya's authentic and organic pooja items, crafted with devotion and care.</p>
+                        <a href="#products" class="cta-button">Explore Our Products</a>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="slide">
+                    <div class="hero-content">
+                        <h1>From Nature, For Divinity</h1>
+                        <p>Discover our range of sustainably sourced and 100% organic pooja essentials.</p>
+                        <a href="#why-us" class="cta-button">Learn Why</a>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="slide">
+                    <div class="hero-content">
+                        <h1>Illuminate Your Faith</h1>
+                        <p>Handcrafted diyas, pure camphor, and sacred incense to brighten your spiritual practices.</p>
+                        <a href="#products" class="cta-button">Shop Diyas & More</a>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="slide">
+                    <div class="hero-content">
+                        <h1>The Essence of Tradition</h1>
+                        <p>Experience the divine fragrance of authentic, hand-rolled sandalwood and floral incense.</p>
+                        <a href="#products" class="cta-button">Discover Our Incense</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="container">
+                <div class="about-content">
+                    <h2>Rooted in Tradition</h2>
+                    <p>Jaitriya was born from a desire to reconnect with our spiritual roots through pure, natural, and ethically sourced pooja essentials. We believe that the path to divinity is paved with purity.</p>
+                    <p>Our mission is to provide you with items that are not only authentic but also kind to the Earth. From hand-rolled incense to sun-dried herbs, every product tells a story of tradition, care, and reverence.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Replace with a picture of ingredients or hands making a product -->
+                    <img src="assets/images/5.png" alt="Traditional pooja items arranged beautifully">
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products">
+            <div class="container">
+                <h2>Our Offerings</h2>
+                <div class="product-scroll-wrapper">
+                    <button class="scroll-btn left" id="scroll-left">&lsaquo;</button>
+                    <div class="product-grid" id="product-grid">
+                        <!-- Product 1 -->
+                        <div class="product-card">
+                            <img src="assets/images/11.jpg" alt="Organic Incense Sticks">
+                            <div class="product-info">
+                                <h3>Organic Incense Sticks</h3>
+                                <p>Hand-rolled with natural resins and essential oils for a pure, calming aroma.</p>
+                                <div class="product-purchase">
+                                    <span class="product-price">₹199</span>
+                                    <a href="#" class="cta-button">Add to Cart</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 2 -->
+                        <div class="product-card">
+                            <img src="assets/images/12.jpg" alt="Pure Camphor">
+                            <div class="product-info">
+                                <h3>Himalayan Camphor</h3>
+                                <p>100% pure camphor that burns cleanly, leaving no residue, perfect for aarti.</p>
+                                <div class="product-purchase">
+                                    <span class="product-price">₹249</span>
+                                    <a href="#" class="cta-button">Add to Cart</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 3 -->
+                        <div class="product-card">
+                            <img src="assets/images/13.jpg" alt="Natural Turmeric Powder">
+                            <div class="product-info">
+                                <h3>Sacred Turmeric</h3>
+                                <p>Organically grown and stone-ground to retain its vibrant color and purity.</p>
+                                <div class="product-purchase">
+                                    <span class="product-price">₹149</span>
+                                    <a href="#" class="cta-button">Add to Cart</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 4 -->
+                        <div class="product-card">
+                            <img src="assets/images/14.jpg" alt="Natural Kumkum">
+                            <div class="product-info">
+                                <h3>Natural Kumkum</h3>
+                                <p>Made from natural ingredients, safe for your skin and sacred for rituals.</p>
+                                <div class="product-purchase">
+                                    <span class="product-price">₹99</span>
+                                    <a href="#" class="cta-button">Add to Cart</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 5 -->
+                        <div class="product-card">
+                            <img src="assets/images/15.webp" alt="Ganga Jal">
+                            <div class="product-info">
+                                <h3>Pure Ganga Jal</h3>
+                                <p>Sacred water sourced directly from Gangotri for all your purification rituals.</p>
+                                <div class="product-purchase">
+                                    <span class="product-price">₹129</span>
+                                    <a href="#" class="cta-button">Add to Cart</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 6 -->
+                        <div class="product-card">
+                            <img src="assets/images/16.jpg" alt="Sandalwood Paste">
+                            <div class="product-info">
+                                <h3>Sandalwood Paste</h3>
+                                <p>Authentic Chandan paste, known for its cooling properties and divine fragrance.</p>
+                                <div class="product-purchase">
+                                    <span class="product-price">₹349</span>
+                                    <a href="#" class="cta-button">Add to Cart</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 7 -->
+                        <div class="product-card">
+                            <img src="assets/images/17.jpg" alt="Pooja Thali Set">
+                            <div class="product-info">
+                                <h3>Brass Diya</h3>
+                                <p>A beautifully crafted brass lamp to illuminate your prayers and your home.</p>
+                                <div class="product-purchase">
+                                    <span class="product-price">₹499</span>
+                                    <a href="#" class="cta-button">Add to Cart</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 8 -->
+                        <div class="product-card">
+                            <img src="assets/images/18.jpg" alt="Cotton Wicks">
+                            <div class="product-info">
+                                <h3>Cotton Wicks (Batti)</h3>
+                                <p>Handmade pure cotton wicks that burn steadily for a long-lasting flame.</p>
+                                <div class="product-purchase">
+                                    <span class="product-price">₹79</span>
+                                    <a href="#" class="cta-button">Add to Cart</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="scroll-btn right" id="scroll-right">&rsaquo;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why-us">
+            <div class="container">
+                <h2>Why Choose Jaitriya?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>100% Organic</h3>
+                        <p>Our products are free from chemicals, pesticides, and artificial additives.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Sustainably Sourced</h3>
+                        <p>We partner with local farmers who practice sustainable and ethical harvesting.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Handcrafted with Care</h3>
+                        <p>Made in small batches following traditional methods to ensure the highest quality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="footer-container">
+            <h2>Get in Touch</h2>
+            <p class="footer-description">For inquiries, bulk orders, or to simply share your thoughts, please reach out to us. We would love to hear from you.</p>
+            <div class="contact-details">
+                <p><strong>Email:</strong> <a href="mailto:contact@jaitriya.com">contact@jaitriya.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+911234567890">+91 12345 67890</a></p>
+            </div>
+            <p class="copyright">&copy; 2024 Jaitriya. All Rights Reserved. Designed with reverence.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const productGrid = document.getElementById('product-grid');
+            const scrollLeftBtn = document.getElementById('scroll-left');
+            const scrollRightBtn = document.getElementById('scroll-right');
+
+            if (productGrid && scrollLeftBtn && scrollRightBtn) {
+                const scrollAmount = productGrid.querySelector('.product-card').offsetWidth;
+
+                scrollLeftBtn.addEventListener('click', () => {
+                    productGrid.scrollBy({
+                        left: -scrollAmount,
+                        behavior: 'smooth'
+                    });
+                });
+
+                scrollRightBtn.addEventListener('click', () => {
+                    productGrid.scrollBy({
+                        left: scrollAmount,
+                        behavior: 'smooth'
+                    });
+                });
+
+                // Auto-scroll functionality
+                let autoScrollInterval = setInterval(() => {
+                    if (productGrid.scrollLeft + productGrid.clientWidth >= productGrid.scrollWidth - 1) {
+                        productGrid.scrollTo({
+                            left: 0,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        productGrid.scrollBy({
+                            left: scrollAmount,
+                            behavior: 'smooth'
+                        });
+                    }
+                }, 4000); // Change scroll time (in ms) here
+            }
+        });
+        // Hamburger Menu Logic
+        const hamburger = document.getElementById("hamburger");
+        const navMenu = document.getElementById("nav-menu");
+        const navLinks = navMenu.querySelectorAll("a");
+
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                hamburger.classList.remove("active");
+                navMenu.classList.remove("active");
+            });
+        });
+    </script>
+
+</body>
+
+</html>
